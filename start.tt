@@ -1,0 +1,22 @@
+#nop --- SESSION SETUP ---
+#session achaea achaea.com 23
+
+#nop --- CONFIGURATION ---
+#config {packet patch} {0.5}
+#config {verbose} {on}
+
+#nop --- THE PYTHON BRIDGE ---
+#nop This alias takes your text and sends it to Python
+#alias {/py %0} {
+    #script {output} {python brain.py "%0"};
+    #nop The script output (print statements) is executed as TinTin commands;
+    $output;
+}
+
+#nop --- TEST TRIGGER ---
+#nop When we see the Welcome message, ask Python to say hello
+#action {Welcome to Achaea} {
+    /py hello server;
+}
+
+#showme {Bot loaded. Type '/py some text' to test the brain.}
